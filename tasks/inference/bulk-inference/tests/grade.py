@@ -245,7 +245,7 @@ def timed_run(work, index, requests, expected, budget):
     """One measured run in a fresh directory. Returns (elapsed, reason, stdout_tail, stderr_tail)."""
     run_dir = work / f"run{index}"
     run_dir.mkdir()
-    run_dir.chmod(0o777)
+    run_dir.chmod(0o1777)
     input_path, output_path = run_dir / "input.json", run_dir / "output.json"
     input_path.write_text(json.dumps(requests))
     input_path.chmod(0o444)
